@@ -41,11 +41,14 @@ Error checklist:
 
 def resolve_output_path(argv):
     """Resolve the output path in the harness order."""
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    env_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "").strip()
     if env_dir:
         return Path(env_dir) / "entry.txt"
+    output_path = (os.environ.get("OUTPUT_PATH") or "").strip()
+    if output_path:
+        return Path(output_path)
     if len(argv) > 2 and argv[2]:
-        arg = argv[2]
+        arg = argv[2].strip()
         if arg.endswith(".txt"):
             return Path(arg)
         return Path(arg) / "entry.txt"
